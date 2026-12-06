@@ -1,0 +1,25 @@
+[
+{
+"NAME":"Satinder Singh",
+"RELATION":"Father",
+"OCCUPATION":"AI Data Scientist",
+"AGE":43
+},
+{
+"NAME":"Anu Singh",
+"RELATION":"Mother",
+"OCCUPATION":"Bank Officer",
+"AGE":41},
+{
+"NAME":"Zoravar Singh",
+"RELATION":"Son",
+"OCCUPATION":"Graduation Student",
+"AGE":18
+},
+{
+"NAME":"Nimrat Singh",
+"RELATION":"Daughter",
+"OCCUPATION":"High School Student",
+"AGE":14
+}
+]
