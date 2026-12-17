@@ -1,0 +1,67 @@
+(base) singh@singh-HP:~$ /home/singh/.duckdb/cli/latest/duckdb
+DuckDB v2.0.1 (Cyanoptera)
+Enter ".help" for usage hints.
+memory D select v.* from values (1),(3),(3),(7) as v;
+┌───────┐
+│ col0  │
+│ int32 │
+├───────┤
+│     1 │
+│     3 │
+│     3 │
+│     7 │
+└───────┘
+
+
+(base) singh@singh-HP:~$ duckdb --json -c 'select v.* from values (1),(3),(3),(7) as v;'
+[{"col0":1},
+{"col0":3},
+{"col0":3},
+{"col0":7}]
+(base) singh@singh-HP:~$ 
+
+(base) singh@singh-HP:~$ /home/singh/.duckdb/cli/latest/duckdb
+DuckDB v2.0.1 (Cyanoptera)
+Enter ".help" for usage hints.
+memory D DESCRIBE 
+         SELECT *
+         FROM duckdb_extensions();
+┌─────────────────────────────────────┐
+│              Describe               │
+│                                     │
+│ extension_name            varchar   │
+│ loaded                    boolean   │
+│ installed                 boolean   │
+│ install_path              varchar   │
+│ description               varchar   │
+│ aliases                   varchar[] │
+│ extension_version         varchar   │
+│ install_mode              varchar   │
+│ installed_from            varchar   │
+│ signature_key_fingerprint varchar   │
+└─────────────────────────────────────┘
+
+
+memory D INSTALL httpfs;
+memory D LOAD httpfs;
+memory D FROM duckdb_extensions()
+         SELECT loaded, installed, install_path
+         WHERE extension_name='httpfs';
+┌─────────┬───────────┬───────────────────────────────────────────────────────────────────────────┐
+│ loaded  │ installed │                               install_path                                │
+│ boolean │  boolean  │                                  varchar                                  │
+├─────────┼───────────┼───────────────────────────────────────────────────────────────────────────┤
+│ true    │ true      │ /home/singh/.duckdb/extensions/v2.0.1/linux_amd64/httpfs.duckdb_extension │
+└─────────┴───────────┴───────────────────────────────────────────────────────────────────────────┘
+memory D 
+
+
+memory D SELECT count(*)
+                  FROM "https://github.com/bnokoro/Data-Science/blob/master/countries%20of%20the%20world.csv";
+┌──────────────┐
+│ count_star() │
+│    int64     │
+├──────────────┤
+│          615 │SHOULD BE 227 ACTUALLY
+└──────────────┘
+
